@@ -8,7 +8,8 @@ export default function Contact() {
   const set = (k) => (e) => setF({ ...f, [k]: e.target.value });
   const go = async (e) => {
     e.preventDefault(); setSt({ busy: true, err: "", ok: false });
-    const r = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(f) });
+    const r = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(f) }).catch(() => null);
+    if (!r) return setSt({ busy: false, err: "No connection. Check your internet and try again.", ok: false });
     const j = await r.json().catch(() => ({}));
     if (!r.ok) return setSt({ busy: false, err: j.error || "Message could not be sent", ok: false });
     setF({ name: "", email: "", message: "" }); setSt({ busy: false, err: "", ok: true });

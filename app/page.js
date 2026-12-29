@@ -4,7 +4,9 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import Reveal from "@/components/Reveal";
 import ServiceCard from "@/components/ServiceCard";
 import { Tilt, Counter, Typewriter, Magnetic, Faq, Title } from "@/components/Fx";
-import { services, skills, projects, faqs, steps } from "@/lib/data";
+import { services, skills, faqs, steps } from "@/lib/data";
+import { useProjects } from "@/lib/projects";
+import { WA } from "@/lib/data";
 import Mock from "@/components/Mock";
 const why = [["⚡", "Modern stack", "Next.js and Supabase for fast, reliable websites."], ["📱", "Mobile friendly", "Every page is built to look right on phones."], ["🛠️", "Admin panel", "Manage your orders from your own dashboard."], ["💬", "Easy ordering", "Order by AI assistant, WhatsApp, email or checkout."]];
 
@@ -12,6 +14,7 @@ const chips = [["Next.js", "#ffb938", { top: "6%", left: "-12%" }], ["Supabase",
 const orbit = ["#ff5c8a", "#ffb938", "#2de2b0", "#3ea6ff", "#8b5cff", "#ff8a3d", "#e056fd", "#2de2b0", "#ffb938"];
 const Row = ({ rev }) => <div className={"marq" + (rev ? " rev" : "")}><div>{[...skills, ...skills].map((s, i) => <span key={i} className={(i + (rev ? 1 : 0)) % 2 ? "out" : "grad"}>{s}</span>)}</div></div>;
 export default function Home() {
+  const { all: projects } = useProjects();
   const { scrollY } = useScroll(); const py = useTransform(scrollY, [0, 600], [0, -60]);
   return (<>
     <div className="wrap hero">
@@ -24,8 +27,9 @@ export default function Home() {
           I'm Subhan Ahmed, a frontend and full-stack developer from Karachi. Everything you need to take your business online, from design to deployment.
         </motion.p>
         <motion.div className="row" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.4 }}>
-          <Magnetic><Link href="/services" className="btn">View services</Link></Magnetic>
-          <Magnetic><Link href="/projects" className="btn ghost">My work</Link></Magnetic>
+          <Magnetic><a href={`https://wa.me/${WA}`} target="_blank" rel="noreferrer" className="btn">Hire me on WhatsApp</a></Magnetic>
+          <Magnetic><Link href="/projects" className="btn ghost">See my work</Link></Magnetic>
+          <Magnetic><Link href="/services" className="btn ghost">View prices</Link></Magnetic>
         </motion.div>
         <motion.pre className="code" initial={{ clipPath: "inset(0 100% 0 0)" }} animate={{ clipPath: "inset(0 0% 0 0)" }} transition={{ delay: 1.8, duration: 2.2, ease: (t) => Math.round(t * 36) / 36 }}>
 <span className="k">const</span> dev = {"{"}{"\n"}  name: <span className="s">"Subhan Ahmed"</span>,{"\n"}  stack: [<span className="s">"Next.js"</span>, <span className="s">"Supabase"</span>],{"\n"}  city: <span className="s">"Karachi"</span>,{"\n"}  hire: <span className="p">true</span>,{"\n"}{"}"};
@@ -42,6 +46,12 @@ export default function Home() {
     <Row /><Row rev />
 
     <section><div className="wrap">
+      <Title a="Featured" b="work" />
+      <div className="grid" style={{ marginTop: 28 }}>{projects.slice(0, 3).map((p, i) => <Reveal key={p.url} delay={i * 0.1}><Tilt><a href={p.url} target="_blank" rel="noreferrer" className="card" style={{ "--c": p.color, display: "block" }}><Mock p={p} /><h3>{p.name}</h3><p style={{ margin: 0 }}>{p.desc}</p></a></Tilt></Reveal>)}</div>
+      <Reveal><div className="row" style={{ marginTop: 28 }}><Link href="/projects" className="btn ghost">See all projects</Link></div></Reveal>
+    </div></section>
+
+    <section><div className="wrap">
       <Reveal><Title a="My" b="services" /><p className="sub">Straight pricing, clean work. Add to cart and place your order.</p></Reveal>
       <div className="grid">{services.slice(0, 3).map((s, i) => <ServiceCard key={s.id} s={s} i={i} />)}</div>
       <Reveal><div className="row" style={{ marginTop: 28 }}><Link href="/services" className="btn ghost">All services and package builder</Link></div></Reveal>
@@ -52,14 +62,8 @@ export default function Home() {
       <div className="grid" style={{ marginTop: 28 }}>{why.map(([ic, h, t], i) => <Reveal key={h} delay={i * 0.08}><Tilt><div className="card" style={{ "--c": orbit[i] }}><div className="ic">{ic}</div><h3>{h}</h3><p style={{ margin: 0 }}>{t}</p></div></Tilt></Reveal>)}</div>
     </div></section>
 
-    <section><div className="wrap">
-      <Title a="Featured" b="work" />
-      <div className="grid" style={{ marginTop: 28 }}>{projects.slice(0, 3).map((p, i) => <Reveal key={p.url} delay={i * 0.1}><Tilt><a href={p.url} target="_blank" rel="noreferrer" className="card" style={{ "--c": p.color, display: "block" }}><Mock p={p} /><h3>{p.name}</h3><p style={{ margin: 0 }}>{p.desc}</p></a></Tilt></Reveal>)}</div>
-      <Reveal><div className="row" style={{ marginTop: 28 }}><Link href="/projects" className="btn ghost">See all projects</Link></div></Reveal>
-    </div></section>
-
     <section><div className="wrap"><div className="stats">
-      {[[projects.length, "+", "Live websites"], [5, "", "Services"], [4, "", "Ways to order"], [100, "%", "Dedication"]].map(([n, sx, l], i) => <Reveal key={l} delay={i * 0.1}><motion.div className="stat" whileHover={{ y: -8, scale: 1.04 }}><b className="grad"><Counter to={n} suffix={sx} /></b><span>{l}</span></motion.div></Reveal>)}
+      {[[projects.length, "+", "Live websites"], [5, "", "Services"], [4, "", "Ways to order"]].map(([n, sx, l], i) => <Reveal key={l} delay={i * 0.1}><motion.div className="stat" whileHover={{ y: -8, scale: 1.04 }}><b className="grad"><Counter to={n} suffix={sx} /></b><span>{l}</span></motion.div></Reveal>)}
     </div></div></section>
 
     <section><div className="wrap">

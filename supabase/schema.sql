@@ -21,3 +21,13 @@ create table if not exists public.portfolio_messages (
   message text not null
 );
 alter table public.portfolio_messages enable row level security;
+
+create table if not exists public.portfolio_projects (
+  id uuid primary key default gen_random_uuid(),
+  created_at timestamptz not null default now(),
+  name text not null,
+  url text not null unique,
+  "desc" text not null default '',
+  cat text not null default 'Websites'
+);
+alter table public.portfolio_projects enable row level security;

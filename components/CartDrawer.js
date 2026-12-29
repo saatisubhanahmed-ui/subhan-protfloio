@@ -16,16 +16,19 @@ export default function CartDrawer() {
   const submit = async (e) => {
     e.preventDefault();
     setSt({ busy: true, err: "", done: "" });
+    // Open the tab before any await, or the browser blocks it as a popup
+    const win = mode === "whatsapp" ? window.open("", "_blank") : null;
     try {
-      await sendOrder(f, items, total, mode);
+      const res = await sendOrder(f, items, total, mode);
       if (mode === "whatsapp") {
         const lines = items.map((i) => `• ${i.title} x${i.qty} = ${fmt(i.price * i.qty)}`).join("\n");
         const msg = `Hello! New order:\n\n${lines}\n\nTotal: ${fmt(total)}\n\nName: ${f.name}\nPhone: ${f.phone}\n${f.note ? "Note: " + f.note : ""}`;
-        window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`, "_blank");
+        const url = `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
+        if (win) win.location.href = url; else window.location.href = url;
       }
-      setSt({ busy: false, err: "", done: mode === "email" ? "Order sent by email ✅" : mode === "whatsapp" ? "WhatsApp opened, just press send ✅" : "Order placed ✅ I'll contact you soon." });
+      setSt({ busy: false, err: "", done: mode === "email" && !res.mail?.skipped && !res.mail?.error ? "Order sent by email ✅" : mode === "whatsapp" ? "WhatsApp opened, just press send ✅" : "Order placed ✅ I'll contact you soon." });
       confetti(); clear();
-    } catch (er) { setSt({ busy: false, err: er.message, done: "" }); }
+    } catch (er) { win?.close(); setSt({ busy: false, err: er.message, done: "" }); }
   };
   const O = ({ ic, t, c, onClick }) => <button className="opt" style={{ "--c": c }} onClick={onClick}><span>{ic}</span>{t}</button>;
 

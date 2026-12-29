@@ -9,13 +9,13 @@ Rules: answer in English, short (max 3-4 sentences), friendly and honest. Only u
 
 function fallback(q = "") {
   q = q.toLowerCase();
-  if (/price|cost|rate|how much|pkr|rs/.test(q)) return "Here are my rates:\n" + services.map((s) => `• ${s.title}: Rs ${s.price.toLocaleString("en-PK")}`).join("\n");
+  if (/price|cost|\brates?\b|how much|\bpkr\b|\brs\b/.test(q)) return "Here are my rates:\n" + services.map((s) => `• ${s.title}: Rs ${s.price.toLocaleString("en-PK")}`).join("\n");
   if (/how long|time|days|deadline|fast/.test(q)) return "The timeline depends on the project. A portfolio usually takes a few days. Add a service to your cart or message Subhan on WhatsApp (0302 2059877) for an exact timeline.";
   if (/contact|whatsapp|phone|number|email|reach/.test(q)) return "You can reach Subhan on WhatsApp at 0302 2059877, or use the Contact page. Ordering from the cart also notifies him instantly.";
   if (/video/.test(q)) return "Subhan makes full AI videos of any duration for Rs 3,000.";
   if (/admin|backend|database|supabase/.test(q)) return "Backend work (APIs, Supabase database, admin panel) is Rs 2,000, and a Full Website with frontend, backend and deployment is Rs 7,000.";
   if (/portfolio/.test(q)) return "A portfolio website is Rs 3,000. It showcases your projects and skills with a modern design.";
-  if (/hi|hello|hey|salam/.test(q)) return "Hello! Ask me about services, prices or timelines, or say \"I want to place an order\".";
+  if (/\b(hi|hello|hey|salam)\b/.test(q)) return "Hello! Ask me about services, prices or timelines, or say \"I want to place an order\".";
   return "I can help with services, prices, timelines and orders. For anything else, message Subhan on WhatsApp: 0302 2059877.";
 }
 

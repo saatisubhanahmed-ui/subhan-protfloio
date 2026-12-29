@@ -3,11 +3,12 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import Reveal from "@/components/Reveal";
 import { Tilt, Title } from "@/components/Fx";
-import { projects } from "@/lib/data";
+import { useProjects } from "@/lib/projects";
 import Mock from "@/components/Mock";
-const cats = ["All", ...new Set(projects.map((p) => p.cat))];
 export default function Projects() {
   const [f, setF] = useState("All"); const [open, setOpen] = useState(null);
+  const { all: projects } = useProjects();
+  const cats = ["All", ...new Set(projects.map((p) => p.cat))];
   const list = projects.filter((p) => f === "All" || p.cat === f);
   return (<section><div className="wrap">
     <Reveal><Title tag="h1" a="Live" b="projects" /><p className="sub">All of these websites are live on the internet. Click a card to see a live preview right here.</p></Reveal>

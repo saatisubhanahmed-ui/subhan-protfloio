@@ -10,8 +10,8 @@ export default function CommandPalette() {
   const all = [
     ["🏠", "Home", () => r.push("/")], ["👤", "About", () => r.push("/about")], ["🛠️", "Services", () => r.push("/services")],
     ["📁", "Projects", () => r.push("/projects")], ["✉️", "Contact", () => r.push("/contact")],
-    ["🛒", "Open cart", () => setCartOpen(true)], ["🤖", "Order with AI assistant", () => openAi("chat")],
-    ["💬", "Message on WhatsApp", () => window.open(`https://wa.me/${WA}`, "_blank")], ["🌗", "Switch theme (dark/light)", toggleTheme], ["🔐", "Admin panel", () => r.push("/admin")],
+    ["🛒", "Open cart", () => setCartOpen(true)], ["🤖", "Order with AI assistant", () => openAi("order")],
+    ["💬", "Message on WhatsApp", () => window.open(`https://wa.me/${WA}`, "_blank")], ["🌗", "Switch theme (dark/light)", toggleTheme],
   ];
   const list = all.filter(([, t]) => t.toLowerCase().includes(q.toLowerCase()));
   const run = (a) => { setPalOpen(false); setQ(""); a(); };
